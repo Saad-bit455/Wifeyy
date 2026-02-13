@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffebee;
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+        }
+        h1 { color: #d32f2f; margin-bottom: 20px; }
+        .container { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .buttons { margin-top: 30px; display: flex; justify-content: center; align-items: center; gap: 20px; }
+        button { padding: 15px 30px; font-size: 18px; border: none; border-radius: 10px; cursor: pointer; transition: 0.3s; }
+        #yesBtn { background-color: #4caf50; color: white; }
+        #noBtn { background-color: #f44336; color: white; position: relative; }
+        .gif { width: 200px; margin-bottom: 20px; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img src="https://i.postimg.cc/Bv3M4PPv/Gemini-Generated-Image-z4zbx3z4zbx3z4zb.png" alt="Cute Cat" class="gif">
+        <h1 id="question">Will you be my Valentine? ❤️</h1>
+        
+        <div class="buttons">
+            <button id="yesBtn" onclick="celebrate()">YES!</button>
+            <button id="noBtn" onmouseover="moveButton()">No</button>
+        </div>
+    </div>
+
+    <script>
+        let yesSize = 18;
+        
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+            
+            // Make the Yes button bigger every time they try to hit No
+            yesSize += 10;
+            document.getElementById('yesBtn').style.fontSize = yesSize + 'px';
+        }
+
+        function celebrate() {
+            document.querySelector('.container').innerHTML = `
+                <img src="https://i.postimg.cc/Bv3M4PPv/Gemini-Generated-Image-z4zbx3z4zbx3z4zb.png" class="gif">
+                <h1>🤗 🌸 💞 Yay! She said YES 💕
+                    Congratulations Maheen! This moment just became a beautiful memory ✨
+                    You are my today, my tomorrow, and my forever. Thank you for being my wife, my love, my best friend.
+                    I love you endlessly ❤️ 💖</h1>
+                <p>I knew you couldn't say no!</p>
+            `;
+        }
+    </script>
+</body>
+</html>
